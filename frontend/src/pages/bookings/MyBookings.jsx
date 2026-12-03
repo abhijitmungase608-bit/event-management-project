@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import axiosClient from '../../api/axiosClient';
 import WhatsAppDraftModal from '../../components/common/WhatsAppDraftModal';
 import { Ticket, Calendar, MapPin, MessageSquare, XCircle, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -20,19 +20,20 @@ const MyBookings = () => {
   const [waModalOpen, setWaModalOpen] = useState(false);
   const [waDraftData, setWaDraftData] = useState(null);
 
-  useEffect(() => {
-    fetchBookings();
+  const loadMyBookingsData = useCallback(async () => {
+    const res = await axiosClient.get('/api/bookings/my', {
+      params: { page, size: 8 },
+    });
+    return res.data;
   }, [page]);
 
-  const fetchBookings = async () => {
+  const fetchBookings = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await axiosClient.get('/api/bookings/my', {
-        params: { page, size: 8 },
-      });
-      if (res.data.success) {
-        setBookings(res.data.data.content);
-        setTotalPages(res.data.data.totalPages);
+      const data = await loadMyBookingsData();
+      if (data.success) {
+        setBookings(data.data.content);
+        setTotalPages(data.data.totalPages);
       }
     } catch (err) {
       console.error('Failed to load user bookings:', err);
@@ -40,7 +41,28 @@ const MyBookings = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [loadMyBookingsData]);
+
+  useEffect(() => {
+    let active = true;
+    loadMyBookingsData()
+      .then((data) => {
+        if (active && data.success) {
+          setBookings(data.data.content);
+          setTotalPages(data.data.totalPages);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load user bookings:', err);
+        if (active) toast.error('Failed to load your bookings history');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadMyBookingsData]);
 
   const handleOpenCancelModal = (booking) => {
     setSelectedBooking(booking);

@@ -1,141 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Sparkles, MessageSquare, X, MapPin, Eye } from 'lucide-react';
 import { getStoredGallery } from '../data/imageManager';
-
-const galleryItems = [
-  // Wedding
-  {
-    id: 1,
-    title: 'Royal Destination Mandap & Floral Setup',
-    category: 'Wedding',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
-    description: 'Grand outdoor wedding ceremony with royal mandap decor, pink & white roses, luxury aisle seating, and traditional mandap stage setup.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-  {
-    id: 2,
-    title: 'Grand Palace Sangeet & Reception Night',
-    category: 'Wedding',
-    image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
-    description: 'Bespoke stage lighting, chandelier arrangements, live acoustic performance, and royal banquet feast for wedding reception.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-  {
-    id: 3,
-    title: 'Luxury Beachside Sunset Wedding',
-    category: 'Wedding',
-    image: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80',
-    description: 'Elegant seaside wedding mandap setup with draped white canopy, floral arches, and sunset ocean view.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-
-  // Birthday
-  {
-    id: 4,
-    title: 'Grand 1st Birthday Theme Party',
-    category: 'Birthday',
-    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80',
-    description: 'Pastel balloon arches, custom cake tables, magic shows, photobooths, and interactive fun zone for kids.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-  {
-    id: 5,
-    title: 'Milestone 25th Silver Birthday Gala',
-    category: 'Birthday',
-    image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80',
-    description: 'Neon rooftop party setup with DJ console, sparkling mocktail bar, theme lighting, and photobooth.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-
-  // Corporate
-  {
-    id: 6,
-    title: 'Global Tech & Leadership Summit 2026',
-    category: 'Corporate',
-    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
-    description: 'Annual corporate convention featuring LED video walls, keynote stages, delegate registration, and VIP lounges.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-  {
-    id: 7,
-    title: 'Corporate Annual Award & Gala Dinner',
-    category: 'Corporate',
-    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80',
-    description: 'Black-tie gala dinner with trophy distribution, live orchestration, gourmet dining, and speeches.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-
-  // Engagement
-  {
-    id: 8,
-    title: 'Romantic Ring Ceremony & Floral Stage',
-    category: 'Engagement',
-    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
-    description: 'Fairytale ring exchange setup with fairy lights, floral arches, personalized signboards, and acoustic violin music.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-  {
-    id: 9,
-    title: 'Royal Engagement Cocktail Party',
-    category: 'Engagement',
-    image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80',
-    description: 'Glamorous evening engagement celebration with ambient lighting, dance floor, DJ, and signature drinks.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-
-  // College Events
-  {
-    id: 10,
-    title: 'Annual College Cultural Youth Fest',
-    category: 'College Events',
-    image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80',
-    description: 'Inter-college rock band competition, dance battles, fashion walks, food stalls, and celebrity guest star night.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-  {
-    id: 11,
-    title: 'College Tech Expo & Hackathon Summit',
-    category: 'College Events',
-    image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80',
-    description: 'Project exhibitions, robotic arena, coding hackathons, guest lectures, and student award ceremonies.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-
-  // Family Functions
-  {
-    id: 12,
-    title: 'Grand 50th Wedding Anniversary Gala',
-    category: 'Family Functions',
-    image: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80',
-    description: 'Golden jubliee celebration with family slideshows, traditional feast, floral garlands, and memory photo booths.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  },
-  {
-    id: 13,
-    title: 'Traditional Baby Shower & Naming Ceremony',
-    category: 'Family Functions',
-    image: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80',
-    description: 'Warm floral traditional decor, marigold garlands, puja arrangements, and family feast management.',
-    location: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar, India'
-  }
-];
 
 const categories = ['All', 'Wedding', 'Birthday', 'Corporate', 'Engagement', 'College Events', 'Family Functions'];
 
 const Gallery = () => {
-  const [galleryList, setGalleryList] = useState(getStoredGallery);
+  const [galleryList] = useState(getStoredGallery);
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedPhoto, setSelectedPhoto] = useState(null);
-
-  useEffect(() => {
-    setGalleryList(getStoredGallery());
-  }, []);
 
   const filteredItems = activeCategory === 'All' 
     ? galleryList 
     : galleryList.filter(item => item.category === activeCategory);
 
-  const targetPhone = '917559200988';
+  const targetPhone = '919763822037';
 
   return (
     <div className="bg-white text-slate-900 min-h-screen py-8 sm:py-12 px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-12 animate-fadeIn">
@@ -253,7 +131,7 @@ const Gallery = () => {
                 className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs hover:scale-105 transition-all"
               >
                 <MessageSquare className="w-4 h-4" />
-                Book This Event Type on WhatsApp (+91 7559200988)
+                Book This Event Type on WhatsApp (+91 9763822037)
               </a>
             </div>
           </div>

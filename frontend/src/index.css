@@ -18,6 +18,7 @@
   .gradient-text-gold {
     background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #92400e 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 

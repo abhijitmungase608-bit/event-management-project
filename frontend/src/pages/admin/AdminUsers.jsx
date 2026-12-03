@@ -1,31 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import axiosClient from '../../api/axiosClient';
 import AdminSidebar from '../../components/layout/AdminSidebar';
-import { Users, Mail, Phone, Calendar, ShieldCheck, UserCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const AdminUsers = () => {
   const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchUsers();
-  }, []);
-
-  const fetchUsers = async () => {
-    setLoading(true);
-    try {
-      const res = await axiosClient.get('/api/admin/users');
-      if (res.data.success) {
-        setUsers(res.data.data);
+    let active = true;
+    const loadUsers = async () => {
+      try {
+        const res = await axiosClient.get('/api/admin/users');
+        if (active && res.data.success) {
+          setUsers(res.data.data);
+        }
+      } catch (err) {
+        console.error('Failed to load users:', err);
+        if (active) toast.error('Failed to fetch user directory');
       }
-    } catch (err) {
-      console.error('Failed to load users:', err);
-      toast.error('Failed to fetch user directory');
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+    loadUsers();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="flex min-h-screen bg-slate-900 text-slate-100">

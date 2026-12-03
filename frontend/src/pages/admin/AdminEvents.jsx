@@ -1,17 +1,15 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import axiosClient from '../../api/axiosClient';
 import AdminSidebar from '../../components/layout/AdminSidebar';
-import { Calendar, Plus, Edit2, Trash2, Eye, EyeOff, Search, X, Check, AlertTriangle } from 'lucide-react';
+import { Plus, Edit2, Trash2, Eye, EyeOff, X, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const categories = ['Technology', 'Music', 'Exhibition', 'Workshop', 'Business', 'Culture'];
 
 const AdminEvents = () => {
   const [events, setEvents] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(0);
-  const [totalPages, setTotalPages] = useState(0);
+  const [page] = useState(0);
 
   // Modal State
   const [modalOpen, setModalOpen] = useState(false);
@@ -39,27 +37,41 @@ const AdminEvents = () => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [selectedDeleteId, setSelectedDeleteId] = useState(null);
 
-  useEffect(() => {
-    fetchEvents();
+  const loadEventsData = useCallback(async () => {
+    const res = await axiosClient.get('/api/admin/events', {
+      params: { page, size: 10 },
+    });
+    return res.data;
   }, [page]);
 
-  const fetchEvents = async () => {
-    setLoading(true);
+  const fetchEvents = useCallback(async () => {
     try {
-      const res = await axiosClient.get('/api/admin/events', {
-        params: { page, size: 10 },
-      });
-      if (res.data.success) {
-        setEvents(res.data.data.content);
-        setTotalPages(res.data.data.totalPages);
+      const data = await loadEventsData();
+      if (data.success) {
+        setEvents(data.data.content);
       }
     } catch (err) {
       console.error('Error fetching admin events:', err);
       toast.error('Failed to load events');
-    } finally {
-      setLoading(false);
     }
-  };
+  }, [loadEventsData]);
+
+  useEffect(() => {
+    let active = true;
+    loadEventsData()
+      .then((data) => {
+        if (active && data.success) {
+          setEvents(data.data.content);
+        }
+      })
+      .catch((err) => {
+        console.error('Error fetching admin events:', err);
+        if (active) toast.error('Failed to load events');
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadEventsData]);
 
   const handleOpenCreateModal = () => {
     setEditingEvent(null);

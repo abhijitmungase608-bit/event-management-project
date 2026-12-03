@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Crown, Menu, X, Phone, Mail, MapPin, MessageSquare, Globe, UserCheck, Shield } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
-import { useAuth } from '../../context/AuthContext';
+import { Menu, X, MessageSquare, Shield } from 'lucide-react';
+import { useLanguage } from '../../context/useLanguage';
+import { useAuth } from '../../context/useAuth';
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { lang, setLang } = useLanguage();
-  const { user, isAdmin } = useAuth();
+  const { isAdmin } = useAuth();
 
   const isActive = (path) => location.pathname === path;
 
@@ -21,9 +21,7 @@ const Navbar = () => {
     { label: lang === 'mr' ? 'संपर्क' : 'CONTACT', path: '/contact' },
   ];
 
-  const targetPhone = '917559200988';
-  const altPhone1 = '9763213440';
-  const altPhone2 = '9763822037';
+  const targetPhone = '919763822037';
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm transition-all text-slate-900">

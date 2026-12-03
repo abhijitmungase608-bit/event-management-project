@@ -1,6 +1,6 @@
 import React from 'react';
 import AdminSidebar from '../../components/layout/AdminSidebar';
-import { FileBarChart, Download, CheckCircle, Database, ShieldCheck } from 'lucide-react';
+import { FileBarChart, Download } from 'lucide-react';
 
 const AdminReports = () => {
   return (
