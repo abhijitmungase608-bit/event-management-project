@@ -4,7 +4,7 @@ import { getStoredServices } from '../data/imageManager';
 import { useLanguage } from '../context/LanguageContext';
 
 const Services = () => {
-  const targetPhone = '917559200988';
+  const targetPhone = '919763822037';
   const { lang } = useLanguage();
   const [servicesList, setServicesList] = useState(getStoredServices);
 
@@ -110,7 +110,7 @@ const Services = () => {
                   className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 text-xs transition-all hover:scale-[1.02]"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  {lang === 'mr' ? `व्हाट्सॲपवर चौकशी करा (+91 7559200988)` : `Inquire / Book on WhatsApp (+91 7559200988)`}
+                  {lang === 'mr' ? `व्हाट्सॲपवर चौकशी करा (+91 9763822037)` : `Inquire / Book on WhatsApp (+91 9763822037)`}
                 </a>
               </div>
             </div>

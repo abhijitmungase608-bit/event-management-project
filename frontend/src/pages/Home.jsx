@@ -61,14 +61,14 @@ const Home = () => {
     setContact(getStoredContact());
   }, []);
 
-  const targetPhone = `91${contact.phone1 || '7559200988'}`;
+  const targetPhone = `91${contact.phone1 || '9763822037'}`;
 
   return (
     <div className="space-y-16 bg-white text-slate-900 min-h-screen animate-fadeIn">
-      
+
       {/* VIBRANT MANDAP HERO BANNER SECTION WITH ANIMATIONS */}
       <section className="relative min-h-[85vh] sm:min-h-[90vh] pt-10 sm:pt-16 pb-6 sm:pb-8 flex flex-col justify-between items-center overflow-hidden">
-        
+
         {/* Mandap Background Image */}
         <div className="absolute inset-0 z-0">
           <img
@@ -81,7 +81,7 @@ const Home = () => {
 
         {/* Top/Center Text Over Image */}
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-3 sm:space-y-4 text-white pt-2 sm:pt-4">
-          
+
           <div className="inline-flex items-center gap-2 sm:gap-3 bg-slate-950/85 backdrop-blur-md border border-amber-400/60 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-amber-300 text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-2xl animate-float">
             <img src="/logo.png" alt="APG Logo" className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-amber-400 bg-black flex-shrink-0" />
             <span className="truncate max-w-[260px] sm:max-w-none">{lang === 'mr' ? (banner.badgeMr || 'APG EVENT DECORATORS • वाहेगाव') : (banner.badgeEn || 'APG EVENT DECORATORS • WAHEGAON')}</span>
@@ -98,7 +98,7 @@ const Home = () => {
           </h2>
 
           <p className="text-slate-200 text-[11px] xs:text-xs sm:text-sm font-sans max-w-2xl mx-auto leading-relaxed font-medium tracking-wide drop-shadow-md animate-slideUp px-2" style={{ animationDelay: '0.3s' }}>
-            {lang === 'mr' 
+            {lang === 'mr'
               ? (banner.overviewMr || 'वाढदिवस समारंभ • डोहाळे जेवण • लग्न समारंभ • उद्घाटन सोहळा • नामकरण सोहळा • लग्न गाडी सजावट • हळदी / मेहंदी समारंभ')
               : (banner.overviewEn || 'Birthdays • Dohale Jevan • Wedding Mandap • Inaugurations • Naming Ceremonies • Car Decor • Haldi / Mehendi')}
           </p>
@@ -132,7 +132,7 @@ const Home = () => {
 
       {/* COMPREHENSIVE OUR SERVICES SECTION (MARATHI & ENGLISH) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 animate-slideUp">
-        
+
         <div className="text-center space-y-3">
           <span className="text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-100 px-4 py-1.5 rounded-full border border-amber-200">
             {lang === 'mr' ? 'आमची खास सेवा' : 'Tailored Event Services'}
@@ -169,7 +169,7 @@ const Home = () => {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-                  
+
                   <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md border border-slate-200 p-2.5 rounded-2xl text-amber-700 shadow-md group-hover:rotate-12 transition-transform duration-300">
                     <IconComponent className="w-5 h-5" />
                   </div>
@@ -222,7 +222,7 @@ const Home = () => {
 
       {/* EVENT PHOTO GALLERY PREVIEW SECTION */}
       <section className="bg-slate-50 border-y border-slate-200 py-16 px-4 sm:px-6 lg:px-8 space-y-10 animate-fadeIn">
-        
+
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full border border-amber-200">
@@ -285,7 +285,7 @@ const Home = () => {
               {lang === 'mr' ? 'शाही फोटोग्राफी व सिनेमॅटोग्राफी' : 'Royal Photography & Cinematography'}
             </span>
             <h3 className="text-2xl sm:text-4xl font-serif font-bold text-white leading-tight">
-              {lang === 'mr' 
+              {lang === 'mr'
                 ? 'लग्नसोहळा व प्रत्येक क्षणांचे भव्य ड्रोन शूटिंग आणि सिनेमॅटिक फोटो'
                 : 'Capturing Life\'s Grandest Moments from Earth & Sky'}
             </h3>
@@ -311,13 +311,13 @@ const Home = () => {
             </Link>
 
             <a
-              href={`https://wa.me/${targetPhone}?text=${encodeURIComponent('Hi APG Event Decorators, I would like to inquire about Wedding Photography & Cinematography packages.')}`}
+              href={`https://wa.me/917559200988?text=${encodeURIComponent('Hi APG Event Decorators, I would like to inquire about Wedding Photography & Cinematography packages.')}`}
               target="_blank"
               rel="noreferrer"
               className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-serif font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all text-center flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>{lang === 'mr' ? 'व्हाट्सॲपवर चौकशी करा' : 'Inquire on WhatsApp'}</span>
+              <span>{lang === 'mr' ? 'व्हाट्सॲपवर चौकशी करा (+91 7559200988)' : 'Inquire on WhatsApp (+91 7559200988)'}</span>
             </a>
           </div>
         </div>
@@ -358,7 +358,7 @@ const Home = () => {
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs hover:scale-105 transition-all"
             >
               <MessageSquare className="w-4 h-4" />
-              {lang === 'mr' ? 'व्हॉट्सॲपवर चॅट करा (+91 7559200988)' : 'Chat on WhatsApp (+91 7559200988)'}
+              {lang === 'mr' ? `व्हॉट्सॲपवर चॅट करा (+91 ${contact.phone1 || '9763822037'})` : `Chat on WhatsApp (+91 ${contact.phone1 || '9763822037'})`}
             </a>
 
             <Link

@@ -135,7 +135,7 @@ const Gallery = () => {
     ? galleryList 
     : galleryList.filter(item => item.category === activeCategory);
 
-  const targetPhone = '917559200988';
+  const targetPhone = '919763822037';
 
   return (
     <div className="bg-white text-slate-900 min-h-screen py-8 sm:py-12 px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-12 animate-fadeIn">
@@ -253,7 +253,7 @@ const Gallery = () => {
                 className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs hover:scale-105 transition-all"
               >
                 <MessageSquare className="w-4 h-4" />
-                Book This Event Type on WhatsApp (+91 7559200988)
+                Book This Event Type on WhatsApp (+91 9763822037)
               </a>
             </div>
           </div>

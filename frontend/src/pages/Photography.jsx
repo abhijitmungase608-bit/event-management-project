@@ -133,7 +133,7 @@ const eventOptions = [
 const Photography = () => {
   const formRef = useRef(null);
   const targetPhone = '917559200988';
-  const altPhones = '+91 7559200988 / 9763213440 / 9763822037';
+  const altPhones = '+91 7559200988 / 9763822037 / 9763213440';
   const emailContact = 'APG123@gmail.com';
 
   // 3D Carousel state

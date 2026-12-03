@@ -9,7 +9,7 @@ const Contact = () => {
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
 
-  const targetPhone = '917559200988';
+  const targetPhone = '919763822037';
   const targetEmail = 'APG123@gmail.com';
 
   const handleSubmit = (e) => {
@@ -21,7 +21,7 @@ const Contact = () => {
     const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodedWaText}`;
 
     setTimeout(() => {
-      toast.success('Redirecting to WhatsApp to send message directly to +91 7559200988!');
+      toast.success('Redirecting to WhatsApp to send message directly to +91 9763822037!');
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       setSending(false);
       setName('');
@@ -73,11 +73,11 @@ const Contact = () => {
                   rel="noreferrer"
                   className="text-emerald-700 hover:underline font-bold flex items-center gap-1 mt-0.5"
                 >
-                  +91 7559200988
+                  +91 9763822037
                   <ExternalLink className="w-3 h-3" />
                 </a>
                 <span className="text-slate-700 font-semibold block mt-1">
-                  9763213440 / 9763822037
+                  7559200988 / 9763213440
                 </span>
               </div>
             </div>
@@ -189,7 +189,7 @@ const Contact = () => {
                   className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold py-3 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm disabled:opacity-50 transition-all touch-manipulation"
                 >
                   <MessageSquare className="w-4 h-4 flex-shrink-0" />
-                  <span>{sending ? 'Redirecting to WhatsApp...' : 'Submit to WhatsApp (+91 7559200988)'}</span>
+                  <span>{sending ? 'Redirecting to WhatsApp...' : 'Submit to WhatsApp (+91 9763822037)'}</span>
                 </button>
               </div>
             </form>

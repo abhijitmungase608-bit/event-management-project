@@ -21,9 +21,9 @@ const Navbar = () => {
     { label: lang === 'mr' ? 'संपर्क' : 'CONTACT', path: '/contact' },
   ];
 
-  const targetPhone = '917559200988';
-  const altPhone1 = '9763213440';
-  const altPhone2 = '9763822037';
+  const targetPhone = '919763822037';
+  const altPhone1 = '7559200988';
+  const altPhone2 = '9763213440';
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm transition-all text-slate-900">

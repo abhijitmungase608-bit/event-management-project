@@ -14,7 +14,7 @@ const EventDetails = () => {
   const [attendeePhone, setAttendeePhone] = useState('');
   const [bookingLoading, setBookingLoading] = useState(false);
 
-  const targetPhone = '917559200988';
+  const targetPhone = '919763822037';
 
   const handleBookingSubmit = (e) => {
     e.preventDefault();
@@ -35,7 +35,7 @@ const EventDetails = () => {
     const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodedText}`;
 
     setTimeout(() => {
-      toast.success('Redirecting to WhatsApp to complete your booking with APG Decorators (+91 7559200988)!');
+      toast.success('Redirecting to WhatsApp to complete your booking with APG Decorators (+91 9763822037)!');
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       setBookingLoading(false);
     }, 500);
@@ -158,7 +158,7 @@ const EventDetails = () => {
               onClick={handleWhatsAppInquiry}
               className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md flex items-center justify-center gap-2 flex-shrink-0 transition-all touch-manipulation"
             >
-              Ask on WhatsApp (+91 7559200988)
+              Ask on WhatsApp (+91 9763822037)
             </button>
           </div>
         </div>
@@ -251,7 +251,7 @@ const EventDetails = () => {
                       value={attendeePhone}
                       onChange={(e) => setAttendeePhone(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
-                      placeholder="+91 7559200988"
+                      placeholder="+91 9763822037"
                     />
                   </div>
                 </div>
@@ -275,7 +275,7 @@ const EventDetails = () => {
                   className="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold py-3.5 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 disabled:opacity-50 transition-all text-xs uppercase tracking-wider touch-manipulation"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  {bookingLoading ? 'Redirecting...' : 'Book Directly on WhatsApp (+91 7559200988)'}
+                  {bookingLoading ? 'Redirecting...' : 'Book Directly on WhatsApp (+91 9763822037)'}
                 </button>
               </form>
             )}

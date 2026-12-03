@@ -50,7 +50,7 @@ const galleryPhotos = [
 const About = () => {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
-  const targetPhone = '917559200988';
+  const targetPhone = '919763822037';
 
   return (
     <div className="bg-white text-slate-900 min-h-screen py-8 sm:py-12 px-3 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
@@ -182,7 +182,7 @@ const About = () => {
                 className="w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold py-2.5 px-5 rounded-xl flex items-center gap-2 text-xs shadow-md transition-all touch-manipulation"
               >
                 <MessageSquare className="w-4 h-4" />
-                Inquire on WhatsApp (+91 7559200988)
+                Inquire on WhatsApp (+91 9763822037)
               </a>
             </div>
           </div>
@@ -198,7 +198,7 @@ const About = () => {
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 text-xs text-slate-700 font-semibold pt-2">
             <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-amber-700 flex-shrink-0" /> वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar</span>
-            <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" /> +91 7559200988 / 9763213440 / 9763822037</span>
+            <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" /> +91 9763822037 / 7559200988 / 9763213440</span>
             <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-amber-700 flex-shrink-0" /> APG123@gmail.com</span>
           </div>
         </div>
@@ -211,7 +211,7 @@ const About = () => {
             className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold py-3 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs transition-all touch-manipulation"
           >
             <MessageSquare className="w-4 h-4" />
-            WhatsApp (+91 7559200988)
+            WhatsApp (+91 9763822037)
           </a>
 
           <Link

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Crown, Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
 
 const Footer = () => {
-  const targetPhone = '917559200988';
+  const targetPhone = '919763822037';
 
   return (
     <footer className="bg-slate-50 text-slate-600 border-t border-slate-200/90 pt-10 sm:pt-16 pb-10 sm:pb-14 safe-area-bottom">
@@ -71,9 +71,9 @@ const Footer = () => {
                 <Phone className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col">
                   <a href={`https://wa.me/${targetPhone}`} target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline font-bold active:scale-95 touch-manipulation inline-block">
-                    +91 7559200988
+                    +91 9763822037
                   </a>
-                  <span className="text-slate-600 font-semibold mt-0.5">9763213440 / 9763822037</span>
+                  <span className="text-slate-600 font-semibold mt-0.5">7559200988 / 9763213440</span>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
@@ -101,7 +101,7 @@ const Footer = () => {
               className="text-emerald-700 hover:underline flex items-center gap-1 font-bold py-1 active:scale-95 touch-manipulation"
             >
               <MessageSquare className="w-3.5 h-3.5 flex-shrink-0" />
-              WhatsApp: +91 7559200988
+              WhatsApp: +91 9763822037
             </a>
           </div>
         </div>

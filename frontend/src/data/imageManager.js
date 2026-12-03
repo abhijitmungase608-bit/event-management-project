@@ -86,9 +86,9 @@ export const initialHomeBanner = {
 };
 
 export const initialContactInfo = {
-  phone1: '7559200988',
-  phone2: '9763213440',
-  phone3: '9763822037',
+  phone1: '9763822037',
+  phone2: '7559200988',
+  phone3: '9763213440',
   email: 'APG123@gmail.com',
   addressMr: 'वाहेगाव (Wahegaon), Tal. Paithan ,Dist. Chha. Sambhajinagar',
   addressEn: 'Wahegaon, Tal. Paithan, Dist. Chha. Sambhajinagar, Maharashtra'
@@ -152,7 +152,17 @@ export const saveStoredBanner = (data) => {
 export const getStoredContact = () => {
   try {
     const saved = localStorage.getItem('apg_contact_data');
-    return saved ? JSON.parse(saved) : initialContactInfo;
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (!parsed.phone1 || parsed.phone1 === '7559200988') {
+        parsed.phone1 = '9763822037';
+        parsed.phone2 = '7559200988';
+        parsed.phone3 = '9763213440';
+        try { localStorage.setItem('apg_contact_data', JSON.stringify(parsed)); } catch (err) {}
+      }
+      return parsed;
+    }
+    return initialContactInfo;
   } catch (e) {
     return initialContactInfo;
   }
