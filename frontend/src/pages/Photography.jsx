@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
-  Camera, Video, Sparkles, MessageSquare, Phone, MapPin, 
-  Calendar, Check, ChevronLeft, ChevronRight, Copy, Heart, 
-  Eye, X, ArrowRight, ShieldCheck, Film, Award, Users 
+  Camera, MessageSquare, Phone, MapPin, 
+  Check, ChevronLeft, ChevronRight, Copy, 
+  Eye, X
 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { Link } from 'react-router-dom';
 
 const carouselImages = [
   {
@@ -133,8 +132,6 @@ const eventOptions = [
 const Photography = () => {
   const formRef = useRef(null);
   const targetPhone = '917559200988';
-  const altPhones = '+91 7559200988 / 9763822037 / 9763213440';
-  const emailContact = 'APG123@gmail.com';
 
   // 3D Carousel state
   const [currentIndex, setCurrentIndex] = useState(0);

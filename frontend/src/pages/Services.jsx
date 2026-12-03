@@ -1,16 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Sparkles, CheckCircle, MessageSquare } from 'lucide-react';
 import { getStoredServices } from '../data/imageManager';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/useLanguage';
 
 const Services = () => {
   const targetPhone = '919763822037';
   const { lang } = useLanguage();
-  const [servicesList, setServicesList] = useState(getStoredServices);
-
-  useEffect(() => {
-    setServicesList(getStoredServices());
-  }, []);
+  const [servicesList] = useState(getStoredServices);
 
   return (
     <div className="bg-white text-slate-900 min-h-screen py-8 sm:py-12 px-3 sm:px-6 lg:px-8 space-y-10 sm:space-y-16 animate-fadeIn">

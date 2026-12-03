@@ -5,17 +5,17 @@ import {
   getStoredBanner, saveStoredBanner,
   getStoredContact, saveStoredContact 
 } from '../../data/imageManager';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import { 
   Image as ImageIcon, Upload, Save, RefreshCw, LogOut, Check, 
-  Sparkles, Layers, ShieldCheck, Plus, Trash2, ArrowUpRight, 
-  Phone, Mail, MapPin, Edit3, FileText, Globe
+  Sparkles, Layers, Plus, Trash2, ArrowUpRight, 
+  Phone
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
 
 const AdminManageImages = () => {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const [activeTab, setActiveTab] = useState('services'); // 'services', 'gallery', 'banner', 'contact'
 
   // States

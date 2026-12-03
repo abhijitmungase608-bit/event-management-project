@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axiosClient from '../../api/axiosClient';
 import AdminSidebar from '../../components/layout/AdminSidebar';
-import { Calendar, Ticket, Users, DollarSign, CheckCircle2, Clock, XCircle, FileBarChart } from 'lucide-react';
+import { Calendar, Ticket, Users, DollarSign, FileBarChart } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar, Legend } from 'recharts';
 import toast from 'react-hot-toast';
 
@@ -12,23 +12,25 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchDashboardStats();
-  }, []);
-
-  const fetchDashboardStats = async () => {
-    setLoading(true);
-    try {
-      const res = await axiosClient.get('/api/admin/dashboard');
-      if (res.data.success) {
-        setStats(res.data.data);
+    let active = true;
+    const loadDashboardStats = async () => {
+      try {
+        const res = await axiosClient.get('/api/admin/dashboard');
+        if (active && res.data.success) {
+          setStats(res.data.data);
+        }
+      } catch (err) {
+        console.error('Failed to load admin stats:', err);
+        if (active) toast.error('Failed to load admin dashboard analytics');
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch (err) {
-      console.error('Failed to load admin stats:', err);
-      toast.error('Failed to load admin dashboard analytics');
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+    loadDashboardStats();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   if (loading) {
     return (

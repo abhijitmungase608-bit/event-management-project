@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { useLocation, Link, Navigate } from 'react-router-dom';
 import WhatsAppDraftModal from '../../components/common/WhatsAppDraftModal';
-import { CheckCircle2, Ticket, Calendar, MapPin, MessageSquare, Copy, Check, ArrowRight, Sparkles, QrCode } from 'lucide-react';
+import { CheckCircle2, Ticket, MessageSquare, Copy, Check, ArrowRight, QrCode } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const BookingSuccess = () => {
   const location = useLocation();
   const booking = location.state?.booking;
-  const event = location.state?.event;
 
   const [copied, setCopied] = useState(false);
   const [waModalOpen, setWaModalOpen] = useState(false);

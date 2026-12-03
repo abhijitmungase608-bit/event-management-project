@@ -98,7 +98,7 @@ export const getStoredServices = () => {
   try {
     const saved = localStorage.getItem('apg_services_data');
     return saved ? JSON.parse(saved) : allServicesData;
-  } catch (e) {
+  } catch {
     return allServicesData;
   }
 };
@@ -111,7 +111,7 @@ export const getStoredGallery = () => {
   try {
     const saved = localStorage.getItem('apg_gallery_data');
     return saved ? JSON.parse(saved) : initialGalleryItems;
-  } catch (e) {
+  } catch {
     return initialGalleryItems;
   }
 };
@@ -135,12 +135,12 @@ export const getStoredBanner = () => {
         changed = true;
       }
       if (changed) {
-        try { localStorage.setItem('apg_banner_data', JSON.stringify(parsed)); } catch (err) {}
+        try { localStorage.setItem('apg_banner_data', JSON.stringify(parsed)); } catch {}
       }
       return parsed;
     }
     return initialHomeBanner;
-  } catch (e) {
+  } catch {
     return initialHomeBanner;
   }
 };
@@ -158,12 +158,12 @@ export const getStoredContact = () => {
         parsed.phone1 = '9763822037';
         parsed.phone2 = '7559200988';
         parsed.phone3 = '9763213440';
-        try { localStorage.setItem('apg_contact_data', JSON.stringify(parsed)); } catch (err) {}
+        try { localStorage.setItem('apg_contact_data', JSON.stringify(parsed)); } catch {}
       }
       return parsed;
     }
     return initialContactInfo;
-  } catch (e) {
+  } catch {
     return initialContactInfo;
   }
 };

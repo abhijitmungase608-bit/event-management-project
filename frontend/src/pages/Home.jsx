@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Phone, MessageSquare, Image as ImageIcon, Camera } from 'lucide-react';
 import { getStoredServices, getStoredBanner, getStoredContact } from '../data/imageManager';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../context/useLanguage';
 
 const sampleGallery = [
   {
@@ -51,15 +51,9 @@ const sampleGallery = [
 
 const Home = () => {
   const { lang } = useLanguage();
-  const [banner, setBanner] = useState(getStoredBanner);
-  const [services, setServices] = useState(getStoredServices);
-  const [contact, setContact] = useState(getStoredContact);
-
-  useEffect(() => {
-    setBanner(getStoredBanner());
-    setServices(getStoredServices());
-    setContact(getStoredContact());
-  }, []);
+  const [banner] = useState(getStoredBanner);
+  const [services] = useState(getStoredServices);
+  const [contact] = useState(getStoredContact);
 
   const targetPhone = `91${contact.phone1 || '9763822037'}`;
 
@@ -153,7 +147,7 @@ const Home = () => {
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((item, idx) => {
+          {services.map((item) => {
             const IconComponent = item.icon;
             const title = lang === 'mr' ? item.titleMr : item.titleEn;
             const subtitle = lang === 'mr' ? item.subtitleMr : item.subtitleEn;

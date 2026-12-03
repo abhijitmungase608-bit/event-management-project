@@ -1,6 +1,5 @@
 package com.eventsphere;
 
-import com.eventsphere.dto.BookingDTO;
 import com.eventsphere.model.Booking;
 import com.eventsphere.model.Event;
 import com.eventsphere.util.WhatsAppUtil;

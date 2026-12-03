@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { mockEventsData } from '../../data/mockEvents';
-import { Calendar, MapPin, Ticket, User, MessageSquare, AlertCircle, ShieldCheck, ArrowLeft, Send } from 'lucide-react';
+import { Calendar, MapPin, Ticket, User, MessageSquare, AlertCircle, ArrowLeft } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const EventDetails = () => {

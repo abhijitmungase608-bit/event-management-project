@@ -1,16 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import axiosClient from '../../api/axiosClient';
 import AdminSidebar from '../../components/layout/AdminSidebar';
 import WhatsAppDraftModal from '../../components/common/WhatsAppDraftModal';
-import { Ticket, Search, Filter, MessageSquare, Edit3, FileBarChart, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Filter, MessageSquare, Edit3, FileBarChart, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const AdminBookings = () => {
   const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [page, setPage] = useState(0);
-  const [totalPages, setTotalPages] = useState(0);
 
   // Status update modal state
   const [updateModalOpen, setUpdateModalOpen] = useState(false);
@@ -23,27 +21,41 @@ const AdminBookings = () => {
   const [waModalOpen, setWaModalOpen] = useState(false);
   const [waDraftData, setWaDraftData] = useState(null);
 
-  useEffect(() => {
-    fetchBookings();
+  const loadBookingsData = useCallback(async () => {
+    const res = await axiosClient.get('/api/admin/bookings', {
+      params: { status: statusFilter, page, size: 10 },
+    });
+    return res.data;
   }, [statusFilter, page]);
 
-  const fetchBookings = async () => {
-    setLoading(true);
+  const fetchBookings = useCallback(async () => {
     try {
-      const res = await axiosClient.get('/api/admin/bookings', {
-        params: { status: statusFilter, page, size: 10 },
-      });
-      if (res.data.success) {
-        setBookings(res.data.data.content);
-        setTotalPages(res.data.data.totalPages);
+      const data = await loadBookingsData();
+      if (data.success) {
+        setBookings(data.data.content);
       }
     } catch (err) {
       console.error('Failed to load admin bookings:', err);
       toast.error('Failed to load bookings');
-    } finally {
-      setLoading(false);
     }
-  };
+  }, [loadBookingsData]);
+
+  useEffect(() => {
+    let active = true;
+    loadBookingsData()
+      .then((data) => {
+        if (active && data.success) {
+          setBookings(data.data.content);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load admin bookings:', err);
+        if (active) toast.error('Failed to load bookings');
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadBookingsData]);
 
   const handleOpenStatusModal = (booking) => {
     setSelectedBooking(booking);

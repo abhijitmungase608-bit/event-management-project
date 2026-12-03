@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Crown, Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 const Footer = () => {
   const targetPhone = '919763822037';
@@ -9,13 +11,13 @@ const Footer = () => {
     <footer className="bg-slate-50 text-slate-600 border-t border-slate-200/90 pt-10 sm:pt-16 pb-10 sm:pb-14 safe-area-bottom">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10 sm:mb-12">
-          
+
           {/* Brand Col */}
           <div className="space-y-4 col-span-1 sm:col-span-2 lg:col-span-1">
             <Link to="/" className="flex items-center gap-3 active:scale-95 transition-transform touch-manipulation">
-              <img 
-                src="/logo.png" 
-                alt="APG Event Decorators Logo" 
+              <img
+                src="/logo.png"
+                alt="APG Event Decorators Logo"
                 className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover shadow-md border-2 border-amber-500/90 bg-black flex-shrink-0"
               />
               <div className="flex flex-col">
@@ -88,7 +90,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-6 sm:pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-medium gap-3 sm:gap-4 text-center sm:text-left">
-          <p>© {new Date().getFullYear()} APG Event Decorators, Vahegaon (ए.पी.जी. इव्हेंट डेकोरेटर्स). All rights reserved.</p>
+          <p>© {CURRENT_YEAR} APG Event Decorators, Vahegaon (ए.पी.जी. इव्हेंट डेकोरेटर्स). All rights reserved.</p>
           <div className="flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
             <Link to="/login" className="hover:text-amber-600 transition-colors py-1">
               Admin Login
